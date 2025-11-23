@@ -1,0 +1,43 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  GCP_PROJECT_ID: "your-gcp-project-id" # Replace with your GCP Project ID
+  GCP_SERVICE_NAME: "holiday-party-rsvp"
+  GCP_REGION: "us-central1" # Replace with your desired region
+  IMAGE_NAME: "gcr.io/$GCP_PROJECT_ID/$GCP_SERVICE_NAME:$CI_COMMIT_SHA"
+
+# Build the Docker image
+build:
+  stage: build
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  script:
+    - docker build -t $IMAGE_NAME .
+    # Authenticate with Google Cloud (requires a service account key in CI/CD variables)
+    # - echo $GCP_SERVICE_KEY | docker login -u _json_key --password-stdin https://gcr.io
+    # - docker push $IMAGE_NAME
+  # Note: For actual deployment, you need to set up Google Cloud authentication.
+  # This example assumes you will configure the necessary variables in GitLab CI/CD settings.
+
+# Deploy to Cloud Run
+deploy:
+  stage: deploy
+  image: google/cloud-sdk:alpine
+  script:
+    # Authenticate with Google Cloud
+    # - echo $GCP_SERVICE_KEY > gcloud-service-key.json
+    # - gcloud auth activate-service-account --key-file gcloud-service-key.json
+    # - gcloud config set project $GCP_PROJECT_ID
+    
+    # Deploy
+    # - gcloud run deploy $GCP_SERVICE_NAME \
+    #     --image $IMAGE_NAME \
+    #     --platform managed \
+    #     --region $GCP_REGION \
+    #     --allow-unauthenticated
+  only:
+    - main
+  # This step is commented out because it requires valid credentials to succeed.
