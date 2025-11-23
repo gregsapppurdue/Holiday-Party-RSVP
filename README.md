@@ -84,4 +84,3 @@ npm start
 ## License
 
 Private project for holiday party invitation.
-
