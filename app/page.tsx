@@ -26,10 +26,11 @@ export default function Home() {
         <div className="flex items-center justify-center gap-4 mb-2">
           <div className="w-32 h-32 relative">
             <Image
-              src="/E&L_Logo_Green.png"
+              src="/E&L_Logo_Green.png?v=2"
               alt="E&L Logo"
               fill
               className="object-contain"
+              priority
             />
           </div>
           <p className="text-center text-sm md:text-base font-sans font-semibold uppercase tracking-wider text-text-dark">
@@ -37,10 +38,11 @@ export default function Home() {
           </p>
           <div className="w-32 h-32 relative">
             <Image
-              src="/Vault_Logo_Red.png"
+              src="/Vault_Logo_Red.png?v=2"
               alt="Vault Logo"
               fill
               className="object-contain"
+              priority
             />
           </div>
         </div>
@@ -107,4 +109,3 @@ export default function Home() {
     </div>
   );
 }
-
