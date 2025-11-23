@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 26, 26, 26;
+  --background-start-rgb: 249, 247, 242;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: #F9F7F2;
+}
+
+/* Diagonal stripe background pattern */
+.stripe-background {
+  background: repeating-linear-gradient(
+    45deg,
+    #FF2E2E 0px,
+    #FF2E2E 20px,
+    #FFFFFF 20px,
+    #FFFFFF 40px,
+    #548C59 40px,
+    #548C59 60px,
+    #FFFFFF 60px,
+    #FFFFFF 80px
+  );
+  background-size: 113.14px 113.14px;
+}
+
